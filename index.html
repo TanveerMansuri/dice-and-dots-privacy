@@ -193,8 +193,61 @@
       color: var(--text);
     }
 
-    section p:last-child {
+    section p:last-child,
+    section ul:last-child {
       margin-bottom: 0;
+    }
+
+    section ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+      color: var(--text);
+    }
+
+    section li {
+      margin-bottom: 8px;
+    }
+
+    section li:last-child {
+      margin-bottom: 0;
+    }
+
+    section a {
+      color: var(--navy-mid);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+      word-break: break-word;
+    }
+
+    section a:hover,
+    section a:focus {
+      color: var(--gold-dark);
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .note-box strong {
+      color: var(--navy);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.9em;
+      background-color: #F1F5F9;
+      color: var(--navy);
+      padding: 1px 5px;
+      border-radius: 4px;
     }
 
     .contact-box {
@@ -311,7 +364,7 @@
       >
       <p class="brand-name">DICE &amp; <span>DOTS</span></p>
       <h1>Privacy Policy – Dice &amp; Dots</h1>
-      <p class="effective-badge">Effective Date: December 22, 2026</p>
+      <p class="effective-badge">Effective Date: December 29, 2026</p>
     </div>
   </header>
 
@@ -319,16 +372,16 @@
     <article class="card">
       <div class="highlights" aria-label="Privacy Summary">
         <div class="highlight-item">
-          <strong>Offline First</strong>
-          <span>No internet required</span>
+          <strong>Offline Gameplay</strong>
+          <span>Internet only for ads</span>
         </div>
         <div class="highlight-item">
-          <strong>Device Only</strong>
-          <span>No cloud or accounts</span>
+          <strong>Local Saves</strong>
+          <span>No accounts or cloud</span>
         </div>
         <div class="highlight-item">
-          <strong>No Ads</strong>
-          <span>Zero tracking scripts</span>
+          <strong>G-Rated Ads</strong>
+          <span>Non-personalized AdMob</span>
         </div>
         <div class="highlight-item">
           <strong>Full Control</strong>
@@ -338,72 +391,201 @@
 
       <p class="intro">
         Dice &amp; Dots is developed and maintained by <strong>Tanveer Mansuri</strong>.
-        We respect your privacy and are committed to protecting your information.
+        We respect your privacy and are committed to explaining clearly how information is
+        stored locally on your device and how third-party advertising operates in the app.
       </p>
 
       <section>
-        <h2><span class="sec-num">1</span>Information and Local Storage</h2>
+        <h2><span class="sec-num">1</span>Information Stored Locally on Your Device</h2>
         <p>
-          Dice &amp; Dots stores your player name, locally generated player ID, game scores,
-          statistics, and progress on your device.
+          Dice &amp; Dots does not require account registration and does not operate a developer
+          backend or cloud database. The app stores the following information locally on your device
+          using on-device storage:
         </p>
+        <ul>
+          <li>Your entered player name and a locally generated player ID.</li>
+          <li>Game scores, match statistics (total games, wins, losses, draws, and highest score).</li>
+          <li>Board progression state (current level and unlocked levels).</li>
+          <li>Local ad frequency-cap timestamps used solely to limit how often interstitial ads may appear.</li>
+        </ul>
         <p>
-          This information is used solely to provide gameplay functionality and maintain your
-          game progress. It is not transmitted to our servers.
-        </p>
-      </section>
-
-      <section>
-        <h2><span class="sec-num">2</span>Data Collection and Sharing</h2>
-        <p>
-          The current version of Dice &amp; Dots does not collect or transmit personal information
-          to the developer or share it with third parties.
-        </p>
-      </section>
-
-      <section>
-        <h2><span class="sec-num">3</span>Advertising and Analytics</h2>
-        <p>
-          The current version does not contain advertisements, third-party analytics, or tracking
-          services.
+          This locally stored information is used only to run gameplay, preserve your progress, and
+          enforce ad frequency limits. It is not transmitted to servers operated by Tanveer Mansuri,
+          and Android automatic cloud backup is disabled (<code>allowBackup="false"</code>).
         </p>
       </section>
 
       <section>
-        <h2><span class="sec-num">4</span>Internet Access</h2>
+        <h2><span class="sec-num">2</span>Third-Party Advertising (Google AdMob)</h2>
         <p>
-          Dice &amp; Dots is designed to be played offline. An internet connection is not required
-          for gameplay.
+          Dice &amp; Dots integrates <strong>Google AdMob</strong> (via the Google Mobile Ads
+          Android SDK, version <code>24.9.0</code>) to display interstitial advertisements on Android.
+        </p>
+        <ul>
+          <li>
+            <strong>Placement:</strong> Interstitial ads are shown only at natural post-match
+            transitions after a completed Player vs. Computer match when you press
+            <strong>NEXT LEVEL</strong> or <strong>PLAY AGAIN</strong> (including victory, defeat,
+            and draw outcomes across all board levels: 3&times;3, 5&times;5, and 7&times;7).
+            Ads are not shown during active gameplay, app startup, onboarding, or manual restarts.
+          </li>
+          <li>
+            <strong>Frequency limits:</strong> The app enforces a cap of up to 3 interstitial ads
+            per rolling hour with a minimum interval of 5 minutes between consecutive ads.
+          </li>
+          <li>
+            <strong>Ad configuration:</strong> Explicit SDK initialization and ad preloading are
+            deferred until you enter the game screen (not triggered during app startup or
+            first-time onboarding). Before initialization and ad requests, the app configures
+            <strong>non-personalized advertising</strong>, <strong>child-directed treatment</strong>,
+            <strong>under-age-of-consent handling</strong>, and a maximum ad content rating of
+            <strong>G</strong>.
+          </li>
+        </ul>
+        <p class="note-box">
+          <strong>Consent SDK &amp; initialization note:</strong> The Google Mobile Ads wrapper
+          includes the Google User Messaging Platform (UMP) SDK library (<code>4.0.0</code>) as a
+          dependency. An interactive consent form is not currently displayed while all ad requests
+          are globally tagged as child-directed and under the age of consent. Non-personalized ads
+          alone do not satisfy all regional consent requirements (such as EEA/UK GDPR and ePrivacy
+          rules or applicable US state laws). In addition, the SDK dependency declares
+          <code>MobileAdsInitProvider</code> in the merged Android manifest; the legacy
+          <code>DELAY_APP_MEASUREMENT_INIT</code> flag is not relied upon as a privacy gate.
         </p>
       </section>
 
       <section>
-        <h2><span class="sec-num">5</span>Data Deletion</h2>
+        <h2><span class="sec-num">3</span>Information Collected or Shared by Google Mobile Ads SDK</h2>
         <p>
-          You can delete locally stored game information by clearing the application's data or
-          uninstalling the application.
+          Tanveer Mansuri does not directly collect, sell, or share your personal information.
+          However, when advertising is initialized and ads are requested, the
+          <strong>Google Mobile Ads SDK</strong> may automatically collect and share certain data
+          with Google and applicable ad partners for <strong>advertising</strong> (non-personalized
+          ad delivery), <strong>measurement and analytics</strong> (including ad performance and
+          frequency management), and <strong>fraud prevention and security</strong>.
+        </p>
+        <p>
+          Depending on your device, Android OS version, network connection, and SDK configuration,
+          these data types may include:
+        </p>
+        <ul>
+          <li>
+            <strong>IP address and approximate location:</strong> Your device's IP address, which
+            may be used to estimate general/approximate location. Dice &amp; Dots does not request
+            Android location permissions (<code>ACCESS_COARSE_LOCATION</code> or
+            <code>ACCESS_FINE_LOCATION</code>).
+          </li>
+          <li>
+            <strong>App interactions:</strong> Product and ad interaction information such as app
+            launches, taps, and ad or video views.
+          </li>
+          <li>
+            <strong>Diagnostics:</strong> App and SDK performance data such as crash logs, launch
+            times, hang rates, and energy usage.
+          </li>
+          <li>
+            <strong>Device or other identifiers:</strong> Applicable device or app-scoped
+            identifiers (such as App Set ID and other identifiers permitted by platform settings
+            and child-directed ad configurations). Dice &amp; Dots explicitly removes
+            <code>com.google.android.gms.permission.AD_ID</code> as well as the Android Privacy
+            Sandbox permissions <code>ACCESS_ADSERVICES_AD_ID</code>,
+            <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, and
+            <code>ACCESS_ADSERVICES_TOPICS</code> from its merged Android manifest.
+          </li>
+        </ul>
+        <p>
+          According to Google's documentation, data collected by the Google Mobile Ads SDK is
+          encrypted in transit using Transport Layer Security (TLS). To learn more about how Google
+          collects, uses, and shares data, please review:
+        </p>
+        <ul>
+          <li>
+            Google Privacy Policy:
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>
+          </li>
+          <li>
+            How Google uses information from sites or apps that use its services:
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>
+          </li>
+        </ul>
+        <p class="note-box">
+          <strong>Developer disclosure:</strong> Google describes its SDK defaults in the
+          <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google Play Data Disclosure guide for AdMob</a>.
+          Actual data handling may vary by SDK version, platform settings, and regional rules.
         </p>
       </section>
 
       <section>
-        <h2><span class="sec-num">6</span>Children's Privacy</h2>
+        <h2><span class="sec-num">4</span>Offline Gameplay and Internet Access</h2>
         <p>
-          The application does not knowingly collect or transmit children's personal information.
+          Core gameplay in Dice &amp; Dots works completely offline. An internet connection is not
+          required to play matches, save your name, track scores, or progress through levels.
+        </p>
+        <p>
+          Internet access and network state checks (<code>INTERNET</code> and
+          <code>ACCESS_NETWORK_STATE</code>) are used by the Google Mobile Ads SDK to request,
+          load, display, and measure advertisements. If your device is offline or an ad fails to
+          load, gameplay continues normally without blocking navigation.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="sec-num">5</span>Children's Privacy and Parental Rights</h2>
+        <p>
+          Dice &amp; Dots is intended for a general audience including players ages 6 and older.
+          The developer does not knowingly collect personal information from children on developer
+          servers, does not require accounts, and does not provide chat or user-to-user sharing.
+        </p>
+        <p>
+          In code, the app configures Google Mobile Ads requests for child-directed treatment,
+          under-age-of-consent handling, non-personalized ads, and a maximum ad content rating of
+          <strong>G</strong>. These technical settings are intended to reduce data collection and
+          limit ad content, but this notice does not certify or claim full legal compliance with
+          Google Play Families Policy, COPPA, GDPR, or other regional privacy laws unless verified
+          independently.
+        </p>
+        <p>
+          Parents and legal guardians may:
+        </p>
+        <ul>
+          <li>Turn off mobile data or Wi-Fi (or restrict the app's network access) to play offline without loading ads.</li>
+          <li>Manage Android device privacy and advertising controls in system settings.</li>
+          <li>Delete all locally stored player data by clearing app storage or uninstalling the app.</li>
+          <li>Contact us using the email below with questions or privacy requests regarding Dice &amp; Dots.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="sec-num">6</span>Data Retention and Deletion</h2>
+        <p>
+          Locally stored player data (name, local player ID, scores, statistics, progression, and
+          ad frequency-cap timestamps) remains on your device only until you clear the app's data
+          in Android settings or uninstall Dice &amp; Dots. Because the developer does not store
+          your data on external servers, there is no developer-side account or cloud profile to
+          delete.
+        </p>
+        <p>
+          Any data processed by Google through the Google Mobile Ads SDK is retained and handled
+          in accordance with Google's own retention and deletion practices, described in the
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
         </p>
       </section>
 
       <section>
         <h2><span class="sec-num">7</span>Changes to This Privacy Policy</h2>
         <p>
-          This Privacy Policy may be updated as the application evolves. Any changes will be
-          published on this page.
+          We may update this Privacy Policy from time to time as the application, SDK versions,
+          or applicable legal requirements evolve. Any updates will be published at
+          <a href="https://tanveermansuri.github.io/dice-and-dots-privacy/" target="_blank" rel="noopener noreferrer">https://tanveermansuri.github.io/dice-and-dots-privacy/</a>
+          with an updated effective date.
         </p>
       </section>
 
       <section>
         <h2><span class="sec-num">8</span>Contact Us</h2>
         <p>
-          For questions regarding this Privacy Policy, please contact:
+          For questions, feedback, or privacy-related requests (including parental inquiries),
+          please contact:
         </p>
         <div class="contact-box">
           <p class="contact-row"><strong>Developer:</strong> Tanveer Mansuri</p>
@@ -418,7 +600,7 @@
     <footer class="footer">
       <p>
         &copy; 2026 <strong>Dice &amp; Dots</strong> &middot; Developed by Tanveer Mansuri &middot;
-        Effective Date: December 22, 2026
+        Effective Date: December 29, 2026
       </p>
     </footer>
   </main>

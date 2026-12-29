@@ -437,18 +437,26 @@
             <strong>Ad configuration:</strong> Explicit SDK initialization and ad preloading are
             deferred until you enter the game screen (not triggered during app startup or
             first-time onboarding). Before initialization and ad requests, the app configures
-            <strong>non-personalized advertising</strong>, <strong>child-directed treatment</strong>,
-            <strong>under-age-of-consent handling</strong>, and a maximum ad content rating of
-            <strong>G</strong>.
+            <strong>non-personalized advertising</strong>, <strong>child-directed treatment</strong>
+            (<code>tagForChildDirectedTreatment: true</code> on Google Mobile Ads requests), and a
+            maximum ad content rating of <strong>G</strong>.
           </li>
         </ul>
         <p class="note-box">
-          <strong>Consent SDK &amp; initialization note:</strong> The Google Mobile Ads wrapper
-          includes the Google User Messaging Platform (UMP) SDK library (<code>4.0.0</code>) as a
-          dependency. An interactive consent form is not currently displayed while all ad requests
-          are globally tagged as child-directed and under the age of consent. Non-personalized ads
-          alone do not satisfy all regional consent requirements (such as EEA/UK GDPR and ePrivacy
-          rules or applicable US state laws). In addition, the SDK dependency declares
+          <strong>Consent SDK &amp; initialization note:</strong> Dice &amp; Dots integrates the
+          Google User Messaging Platform (UMP) SDK (<code>4.0.0</code>) to refresh consent status
+          when entering the game screen and to support published European GDPR and US state privacy
+          configurations. Explicit AdMob SDK initialization and ad requests are gated on UMP
+          reporting that ads may be requested (<code>canRequestAds</code>). Because the app has no
+          age gate and treats all users as child-directed, it passes
+          <code>tagForUnderAgeOfConsent: true</code> to UMP (and separately passes
+          <code>tagForChildDirectedTreatment: true</code> to Google Mobile Ads requests), which
+          suppresses personalized tracking consent prompts and interactive EEA/US privacy forms
+          while all users are treated as under the age of consent. Where UMP requires a privacy
+          choices entry point, eligible users can review or change their choices from
+          <strong>Game Settings &rarr; Privacy Choices</strong>. Non-personalized ads alone do not
+          satisfy all regional consent requirements (such as EEA/UK GDPR and ePrivacy rules or
+          applicable US state laws). In addition, the SDK dependency declares
           <code>MobileAdsInitProvider</code> in the merged Android manifest; the legacy
           <code>DELAY_APP_MEASUREMENT_INIT</code> flag is not relied upon as a privacy gate.
         </p>

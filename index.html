@@ -495,12 +495,16 @@
           </li>
           <li>
             <strong>Device or other identifiers:</strong> Applicable device or app-scoped
-            identifiers (such as App Set ID and other identifiers permitted by platform settings
-            and child-directed ad configurations). Dice &amp; Dots explicitly removes
-            <code>com.google.android.gms.permission.AD_ID</code> as well as the Android Privacy
-            Sandbox permissions <code>ACCESS_ADSERVICES_AD_ID</code>,
-            <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, and
-            <code>ACCESS_ADSERVICES_TOPICS</code> from its merged Android manifest.
+            identifiers (such as App Set ID and, for confirmed adult users aged 18+, the Android
+            Advertising ID via <code>com.google.android.gms.permission.AD_ID</code>). The Google
+            Mobile Ads SDK may use the Advertising ID for <strong>non-personalized</strong> ad
+            delivery, frequency capping, aggregated measurement, and fraud prevention &mdash; never
+            for personalized ad targeting. For children (under 13), teens (13&ndash;17), and
+            unknown-age users, the app applies <code>tagForChildDirectedTreatment: true</code> or
+            <code>tagForUnderAgeOfConsent: true</code> before SDK initialization and ad requests to
+            suppress Advertising ID usage. All three Android Privacy Sandbox permissions
+            (<code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, and
+            <code>ACCESS_ADSERVICES_TOPICS</code>) remain removed from the merged Android manifest.
           </li>
         </ul>
         <p>
